@@ -1,0 +1,104 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg,#eef6ff,#f7fbff);
+        }
+
+        .panel {
+            max-width: 760px;
+            margin: 36px auto;
+            background: #fff;
+            padding: 26px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h3 class="text-center mb-4">Employee Details</h3>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="EmpName" class="form-label">Name</label>
+                    <input id="EmpName" name="EmpName" type="text" class="form-control" placeholder="Enter full name" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="EmpDept" class="form-label">Department</label>
+                    <select id="EmpDept" name="EmpDept" class="form-select" required>
+                        <option value="">-- Select Department --</option>
+                        <option>HR</option>
+                        <option>Finance</option>
+                        <option>Development</option>
+                        <option>QA</option>
+                        <option>Sales</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="EmpAddress" class="form-label">Address</label>
+                    <textarea id="EmpAddress" name="EmpAddress" rows="3" class="form-control" placeholder="Enter address" required></textarea>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="EmpAge" class="form-label">Age</label>
+                    <input id="EmpAge" name="EmpAge" type="number" min="18" max="80" class="form-control" placeholder="e.g., 30" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="EmpSalary" class="form-label">Salary (₹)</label>
+                    <input id="EmpSalary" name="EmpSalary" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 45000.00" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="EmpMobileNo" class="form-label">Mobile No.</label>
+                    <input id="EmpMobileNo" name="EmpMobileNo" type="tel" pattern="^\d{10}$" class="form-control" placeholder="10 digit mobile" required />
+                    <div class="form-text small">Enter 10 digits (no spaces). Example: 9876543210</div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <button type="submit" class="btn btn-success" id="btnSubmit">Save Employee</button>
+            </div>
+    </div>
+
+    <script>
+        // simple client-side validation feedback
+        (function () {
+            'use strict'
+            const form = document.getElementById('employeeForm');
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/Employee/Employee.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,135 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish Login Form</title>
+    <style>
+    /* Reset some default spacing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Center the login form vertically & horizontally */
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+    }
+
+    /* Container styling */
+    .container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      transition: all 0.3s ease;
+    }
+
+    /* Add hover animation */
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Label styling */
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    /* Input box styling */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    /* Input focus effect */
+    input:focus {
+      border-color: #0984e3;
+      outline: none;
+      box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);
+    }
+
+    /* Login button styling */
+    button {
+      width: 100%;
+      background: #0984e3;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #74b9ff;
+    }
+
+    /* Responsive design for mobile */
+    media (max-width: 400px) {
+      .container {
+        width: 90%;
+        padding: 30px 20px;
+      }
+    }
+    </style>
+</head>
+<body>
+
+    <form asp-action="Index" asp-controller="Login" method="post" class="authentication-form">
+        <div class="container">
+            <h2 style="text-align:center; color:#0984e3; margin-bottom:20px;">Login</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>User Name</label>
+                    <input type="text" placeholder="Enter UserName" id="UserName" name="UserName" autocomplete="off" />
+                </div>
+
+                <div class="col-md-12">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter Password" id="Password" name="Password" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="mb-1 text-center d-grid">
+                <button type="submit" class="btn btn-danger py-2 fw-medium">Login</button>
+            </div>
+        </div>
+    </form>
+
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-danger mt-2 text-center">@TempData["Message"]</div>
+    }
+
+
+
+
+
+
+</body>
+</html>
